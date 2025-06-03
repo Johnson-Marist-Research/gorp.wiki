@@ -2,6 +2,7 @@ Welcome to the GORP wiki!
 
 ## Overview
 
+- [Original Proposal](Proposal)
 - [Problem Description](Problem) - what problem(s) does a GORP agent attempt to solve?
 - [Solution Strategy](Strategy) - summary of how a GORP agent attempts to solve the problem
 

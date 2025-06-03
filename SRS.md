@@ -1,6 +1,3 @@
-# IEEE-Template
-IEEE System Requirements Specification Template
-
 # Software Requirements Specification
 ## For Goal-Oriented Action Planning
 Version 1.0 approved

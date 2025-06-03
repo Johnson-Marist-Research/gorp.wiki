@@ -1,6 +1,11 @@
 Welcome to the GORP wiki!
 
+## Overview
+
+- [Problem Description](Problem) - what problem(s) does a GORP agent attempt to solve?
+- [Solution Strategy](Strategy) - summary of how a GORP agent attempts to solve the problem
+
 ## Technical Documentation
 
-- [Software Requirements Specification](SRS) (see [license](SRS-License))
-- [Software Design Description](SDD)
+- [Software Requirements Specification](SRS) (see [license](SRS-License)) - the desired behavior and interface for a GORP agent
+- [Software Design Description](SDD) - the architectural and procedural design of a GORP agent and associated test environment

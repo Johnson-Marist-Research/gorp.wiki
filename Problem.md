@@ -14,11 +14,13 @@ There are numerous threats that endanger the security of computer systems. Vario
 
 ## 2 Impact
 
-The problem statement should also address the relevance of the research. Why is it important that the problem is addressed? Practical research is directly relevant to a specific problem that affects an organization, institution, social group, or society more broadly. To make it clear why your research problem matters, you can ask yourself:
+Cyber attacks have continued to change and evolve as technology has improved. For every improvement in cybersecurity technologies, cybercriminals have found new ways to counteract the progress in security. Therefore, it is up to the developers of cybersecurity programs to continue to build on existing software. Upgraded security leads to a decreased risk of users' personal information being stolen. If developers can create a program that is unpredictable and able to adapt to address multiple problems at once, cybercriminals may have a harder time stealing valuable data.
 
-    What will happen if the problem is not solved?
-    Who will feel the consequences?
-    Does the problem have wider relevance? Are similar issues found in other contexts?
+> The problem statement should also address the relevance of the research. Why is it important that the problem is addressed? Practical research is directly relevant to a specific problem that affects an organization, institution, social group, or society more broadly. To make it clear why your research problem matters, you can ask yourself:
+
+    > What will happen if the problem is not solved?
+    > Who will feel the consequences?
+    > Does the problem have wider relevance? Are similar issues found in other contexts?
 
 > Example: As the perceived loyalty of their employees has long been a source of pride for the company, they employed an outside consultant firm to see why there was so much turnover. The firm focused on the new hires, concluding that a rival shoe company located in the next town offered higher hourly wages and better “perks”, such as pizza parties. They claimed this was what was leading employees to switch. However, to gain a fuller understanding of why the turnover persists even after the consultant study, in-depth qualitative research focused on long-term employees is also needed. Focusing on why established workers leave can help develop a more telling reason why turnover is so high, rather than just due to salaries. It can also potentially identify points of change or conflict in the company’s culture that may cause workers to leave.
 
@@ -35,13 +37,17 @@ Goal-Oriented Action Planning (GOAP) is a technique utilized in game programming
 
 ## 4 Research Question(s)
 
-A research question pinpoints exactly what you want to find out in your work. All research questions should be:
-- Focused on a single problem or issue
-- Researchable using primary and/or secondary sources
-- Feasible to answer within the timeframe and practical constraints
-- Specific enough to answer thoroughly
-- Complex enough to develop the answer over the space of a paper or thesis
-- Relevant to your field of study and/or society more broadly
+(Problem) Certain cybersecurity programs may be limited to a specific order that they must perform actions in.
+
+(Question) How can developers create programs that address problems in a varying, dynamic order?
+
+> A research question pinpoints exactly what you want to find out in your work. All research questions should be:
+> - Focused on a single problem or issue
+> - Researchable using primary and/or secondary sources
+> - Feasible to answer within the timeframe and practical constraints
+> - Specific enough to answer thoroughly
+> - Complex enough to develop the answer over the space of a paper or thesis
+> - Relevant to your field of study and/or society more broadly
 
 > Example:
 > (Problem) Teachers at the school do not have the skills to recognize or properly guide gifted children in the classroom.

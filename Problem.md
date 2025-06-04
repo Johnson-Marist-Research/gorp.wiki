@@ -3,10 +3,12 @@
 
 ## 1 Context
 
-The problem statement should frame your research problem, giving some background on what is already known. For practical research, focus on the concrete details of the situation: 
-- Where and when does the problem arise?
-- Who does the problem affect?
-- What attempts have been made to solve the problem?
+There are numerous threats that endanger the security of computer systems. Various programs have been developed to counter these threats and protect the integrity of the system. However, many of these programs address problems sequentially. Their set of actions is predetermined. As such, certain attackers might be able to take advantage of this prearranged, predictable sequence of actions.
+
+> The problem statement should frame your research problem, giving some background on what is already known. For practical research, focus on the concrete details of the situation: 
+> - Where and when does the problem arise?
+> - Who does the problem affect?
+> - What attempts have been made to solve the problem?
 
 > Example: A family-owned shoe manufacturer has been in business in New England for several generations, employing thousands of local workers in a variety of roles, from assembly to supply-chain to customer service and retail. Employee tenure in the past always had an upward trend, with the average employee staying at the company for 10+ years. However, in the past decade, the trend has reversed, with some employees lasting only a few months, and others leaving abruptly after many years.
 
@@ -22,10 +24,12 @@ The problem statement should also address the relevance of the research. Why is 
 
 ## 3 Objectives
 
-Finally, the problem statement should frame how you intend to address the problem. Your goal here should not be to find a conclusive solution, but rather to propose more effective approaches to tackling or understanding it. The research aim is the overall purpose of your research. It is generally written in the infinitive form:
-- The aim of this study is to determine…
-- This project aims to explore…
-- This research aims to investigate…
+Goal-Oriented Action Planning (GOAP) is a technique utilized in game programming. GOAP features a set of pre-defined actions, but the sequence of actions is not preestablished and is instead determined by a planner algorithm. This allows for emergent behavior as the program assembles a sequence of actions that the developer did not directly implement. As such, this project aims to utilize GOAP in a cybersecurity defense program in order to deduce if the emergent actions are able to more effectively defend the device than predetermined actions. 
+
+> Finally, the problem statement should frame how you intend to address the problem. Your goal here should not be to find a conclusive solution, but rather to propose more effective approaches to tackling or understanding it. The research aim is the overall purpose of your research. It is generally written in the infinitive form:
+> - The aim of this study is to determine…
+> - This project aims to explore…
+> - This research aims to investigate…
 
 > Example: This project aims to better understand why established workers choose to leave the company. Qualitative methods such as surveys and interviews will be conducted comparing the views of those who have worked 10+ years at the company and chose to stay, compared with those who chose to leave.
 

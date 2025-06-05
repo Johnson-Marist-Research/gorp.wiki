@@ -155,7 +155,7 @@ GORP will have ample access to the Windows systems. It will be able to search th
 ### 3.4 Communications Interfaces
 > Describe the requirements associated with any communications functions required by this product, including e-mail, web browser, network server communications protocols, electronic forms, and so on. Define any pertinent message formatting. Identify any communication standards that will be used, such as FTP or HTTP. Specify any communication security or encryption issues, data transfer rates, and synchronization mechanisms.
 
-TBD...
+Depending on how we decide to implement alerts, GORP may be able to email the administrator to provide warnings and updates on the progress of containing a threat. It will also be involved in the DNS requests to open websites, but it is not associated with the information transfer itself, instead acting as an extra security gate to check the authenticity of the returned DNS.
 
 ## 4 System Features
 > This template illustrates organizing the functional requirements for the product by system features, the major services provided by the product. You may prefer to organize this section by use case, mode of operation, user class, object class, functional hierarchy, or combinations of these, whatever makes the most logical sense for your product.

@@ -1,7 +1,7 @@
 # Software Requirements Specification
 ## For Goal-Oriented Action Planning
-Version 0.0 approved\
-Prepared by Matthew A Johnson\
+Version 0.0 approved by Matthew A Johnson\
+Prepared by Cayleigh Goberman\
 Marist University\
 6/3/25
 

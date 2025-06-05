@@ -26,9 +26,7 @@ The GORP agent will be able to...
 - Check ARP table for odd entries
 - Monitor for unusual traffic
 - Check permissions of files and notify the user if a file has an unusual or altered permission
-- Check for outdated packets
 - Check for gaps in its own logs
-- Check for hidden files and directories
 - Enter a "safe mode" where it parrots website names back to the user to determine if the DNS address was correctly translated
 
 ### Sensors
@@ -42,4 +40,39 @@ GORP will obtain information via...
 
 ### Subsystems
 
-What are the "subsystems" or mechanisms through which the agent can effect changes on the system?
+> What are the "subsystems" or mechanisms through which the agent can effect changes on the system?
+
+Note: The following commands are for Windows, and are tentative solutions. Mainly focus on the steps that must be taken to perform an action.
+- Scan, and potentially close, various ports
+  - Locate the process ID of the process occurring on the port (*findstr :<PORT_NUMBER>*)
+  - End the process (*taskkill /PID <PID> /F*)
+  - Create a firewall to block access to the port (Ex: *netsh advfirewall firewall add rule name="Allow Inbound 80" dir=in action=allow protocol=TCP localport=80*)
+- Check ARP table for odd entries
+  - Use *arp -a* to pull up the ARP table
+  - Run through each entry in the table and keep track of how many IP addresses are mapped to individual MAC addresses
+  - If more than one IP address is mapped to a single MAC address, make a list of all the associated IP addresses
+  - Use a firewall to block the IP addresses in the list and notify the administrator of the unusual activity
+  - If the admin approves the addresses, unblock them. Otherwise, use *arp -d <IP address>* to delete each IP address that the admin indicates must be removed (the admin has the option to select individual IP addresses or all of the addresses in the list)
+- Monitor for unusual traffic
+  - Use *netstat -an* to display all active ports and connections
+  - Check the amount of traffic going through each port and compare it to a pre-stored average
+  - If the amount of traffic going through the ports is higher than a certain amount above average (maybe 50% above average), block the port and notify the admin
+- Check permissions of files and notify the user if a file has an unusual or altered permission
+  - Make of list of the files we want to scan
+  - Use *icacls <path>* to check the permissions of the files
+  - If the permissions of a specific file have changed since the last time the agent scanned, add the file name to a list
+  - At the end of the scan, send the list to the admin to see if the changes are intended
+  - If they are, remove the file from the list. If they are not, give the admin the opportunity to change the permission (*icacls "path_to_file" /grant "user_or_group:(permissions)"*) or delete the file (*del "path/to/file"*)
+  - Once the list is empty, save a list of the scanned files and their permissions to be referred back to the next time the agent performs a scan
+- Check for gaps in its own logs
+  - This will be more within the agent itself and not within the overall device
+  - The agent will log when it turns on and when it turns off.
+  - To check its logs, it will run through the logs since it was last turned on.
+  - When specific log reports are started, it will check to see if expected follow-up logs are present.
+  - If they are not, they will report to the admin.
+- Enter a "safe mode" where it parrots website names back to the user to determine if the DNS address was correctly translated
+  - When the device sends a DNS request, the agent will intercept it on the way back.
+  - It will check the received address against *nslookup* to see if the received address is the same as the expected address
+  - If not, the DNS request will be sent again
+  - If it is the same, the agent will parrot the website name it received from the DNS request
+  - If the website is correct, the user can indicate as such and proceed. If not, the user has the option to re-send the DNS request, or exit. 

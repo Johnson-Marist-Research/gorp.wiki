@@ -86,37 +86,55 @@ Goal-Oriented Response Planning (GORP) is intended to act as an agent to protect
 ### 2.1 Product Perspective
 > Describe the context and origin of the product being specified in this SRS. For example, state whether this product is a follow-on member of a product family, a replacement for certain existing systems, or a new, self-contained product. If the SRS defines a component of a larger system, relate the requirements of the larger system to the functionality of this software and identify interfaces between the two. A simple diagram that shows the major components of the overall system, subsystem interconnections, and external interfaces can be helpful.
 
-TBD...
+This product is a new, self-contained product. It was initially conceptualized as a way to test the effectiveness of GOAP in relation to cybersecurity; as such, we are developing it from scratch. If the project goes well, it may be further developed by adding a graphical user interface, but for now we are focusing on the basic functions of the product. 
 
 ### 2.2 Product Functions
 > Summarize the major functions the product must perform or must let the user perform. Details will be provided in Section 3, so only a high level summary (such as a bullet list) is needed here. Organize the functions to make them understandable to any reader of the SRS. A picture of the major groups of related requirements and how they relate, such as a top level data flow diagram or object class diagram, is often effective.
 
-TBD...
+The GORP agent will be able to...
+- Scan, and potentially close, various ports
+- Check ARP table for odd entries
+- Monitor for unusual traffic
+- Check permissions of files and notify the user if a file has an unusual or altered permission
+- Check for gaps in its own logs
+- Enter a "safe mode" where it parrots website names back to the user to determine if the DNS address was correctly translated
 
 ### 2.3 User Classes and Characteristics
 > Identify the various user classes that you anticipate will use this product. User classes may be differentiated based on frequency of use, subset of product functions used, technical expertise, security or privilege levels, educational level, or experience. Describe the pertinent characteristics of each user class. Certain requirements may pertain only to certain user classes. Distinguish the most important user classes for this product from those who are less important to satisfy.
 
-TBD...
+The primary user class will be those who employ Windows desktop computers. GORP will be designed mainly for Windows computers at the moment, and thus will most likely only work on those systems. The goal of the product is for users of various computer literacy to be able to use it; that being said, administrators will have the most control over it. Non-admins will have minimal access to GORP due to the amount of sensitive data GORP can access; as such, administrators and the owners of the computers will be the most important to satisfy. However, since the product is in its early stages, at the moment only users with an in-depth knowledge of how to navigate a computer will be able to access it. This stage of the project does not include the development of a graphical user interface, so GORP must be run as a basic computer program.  
 
 ### 2.4 Operating Environment
 > Describe the environment in which the software will operate, including the hardware platform, operating system and versions, and any other software components or applications with which it must peacefully coexist.
 
-TBD...
+GORP will be run on Windows desktop computer systems. Ideally, it will be able to run on any desktop system, but we plan to focus on Windows for now. Additionally, it must be able to coexist with preexisting antivirus software; it would be counterproductive if it prevented another defensive agent from properly performing its job.
 
 ### 2.5 Design and Implementation Constraints
 > Describe any items or issues that will limit the options available to the developers. These might include: corporate or regulatory policies; hardware limitations (timing requirements, memory requirements); interfaces to other applications; specific technologies, tools, and databases to be used; parallel operations; language requirements; communications protocols; security considerations; design conventions or programming standards (for example, if the customer’s organization will be responsible for maintaining the delivered software).
 
-TBD...
+There are only three individuals working on this project; as such, the speed at which the project can be completed will be slower than that of a larger team. Additionally, this project must be completed, or at least close to complete, within 300 hours. In other words, we have until the beginning of August, or about two months, to create a satisfactory product. Between the three of us, we have expertise on game design, GOAP algorithms, and cybersecurity. However, we may be slowed down slightly due to the fact that this knowledge is limited on a person-to-person basis; for example, one individual with knowledge of GOAP has a limited understanding of cybersecurity, and must have their work checked by another teammate.
 
 ### 2.6 User Documentation
 > List the user documentation components (such as user manuals, on-line help, and tutorials) that will be delivered along with the software. Identify any known user documentation delivery formats or standards.
 
-TBD...
+In addition to the GORP program, we intend to have a report of some sort ready to be delivered once the program is complete. We also have a few documents available at this time, although they may not be part of the official deliverable.
+
+[Original Proposal](https://github.com/Johnson-Marist-Research/gorp/blob/main/Goberman_ProjectProposal_SummerResearchFellowship2025.pdf)
+
+[Problem Description](https://github.com/Johnson-Marist-Research/gorp/wiki/Problem)
+
+[Solution Strategy](https://github.com/Johnson-Marist-Research/gorp/wiki/Strategy)
+
+[General Notes](https://github.com/Johnson-Marist-Research/gorp/blob/main/Notes/Summer%202025%20Research%20Project%20-%20Notes.md)
 
 ### 2.7 Assumptions and Dependencies
 > List any assumed factors (as opposed to known facts) that could affect the requirements stated in the SRS. These could include third-party or commercial components that you plan to use, issues around the development or operating environment, or constraints. The project could be affected if these assumptions are incorrect, are not shared, or change. Also identify any dependencies the project has on external factors, such as software components that you intend to reuse from another project, unless they are already documented elsewhere (for example, in the vision and scope document or the project plan).
 
-TBD...
+We are assuming that... 
+- We will be utilizing a functional Windows operating system
+- We will be able to test the GORP program in a sandbox
+- Users will be able to start GORP on their own
+  - Since this version of GORP is very bare-bones, it will have limited instructions included on how to use it. This may change in the future.
 
 ## 3 External Interface Requirements
 ### 3.1 User Interfaces

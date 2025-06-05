@@ -19,7 +19,17 @@ The goal of GORP is to...
 
 ### Actions
 
-What are the "actions" for the GORP agent?
+> What are the "actions" for the GORP agent?
+
+The GORP agent will be able to...
+- Scan, and potentially close, various ports
+- Check ARP table for odd entries
+- Monitor for unusual traffic
+- Check permissions of files and notify the user if a file has an unusual or altered permission
+- Check for outdated packets
+- Check for gaps in its own logs
+- Check for hidden files and directories
+- Enter a "safe mode" where it parrots website names back to the user to determine if the DNS address was correctly translated
 
 ### Sensors
 

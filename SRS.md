@@ -140,17 +140,17 @@ We are assuming that...
 ### 3.1 User Interfaces
 > Describe the logical characteristics of each interface between the software product and the users. This may include sample screen images, any GUI standards or product family style guides that are to be followed, screen layout constraints, standard buttons and functions (e.g., help) that will appear on every screen, keyboard shortcuts, error message display standards, and so on. Define the software components for which a user interface is needed. Details of the user interface design should be documented in a separate user interface specification.
 
-TBD...
+Since we are in an early stage of the project, there will be no graphical user interface. Instead, users will be able to view a window with logs that GORP produces. At the moment, GORP will be largely autonomous, so there is not much that the user can do to influence it beyond responding to alerts. That being said, alerts will either take the form of an email, a pop-up, or a pause in the logs. 
 
 ### 3.2 Hardware Interfaces
 > Describe the logical and physical characteristics of each interface between the software product and the hardware components of the system. This may include the supported device types, the nature of the data and control interactions between the software and the hardware, and communication protocols to be used.
 
-TBD...
+GORP is mainly software-focused. As previously mentioned, it will run on Windows operating systems.
 
 ### 3.3 Software Interfaces
 > Describe the connections between this product and other specific software components (name and version), including databases, operating systems, tools, libraries, and integrated commercial components. Identify the data items or messages coming into the system and going out and describe the purpose of each. Describe the services needed and the nature of communications. Refer to documents that describe detailed application programming interface protocols. Identify data that will be shared across software components. If the data sharing mechanism must be implemented in a specific way (for example, use of a global data area in a multitasking operating system), specify this as an implementation constraint.
 
-TBD...
+GORP will have ample access to the Windows systems. It will be able to search through files and detect traffic flowing through various ports. Additionally, it should be able to detect when a DNS request is sent out, and intercept it before it can return the website name in order to double-check the answer's authenticity. GORP should also be able to access the ARP table in order to check for odd entries. Each of these actions are performed in order to detect and halt any possible threats to the device; as such, Windows software that is not related to these aspects of the device's safety will be ignored. 
 
 ### 3.4 Communications Interfaces
 > Describe the requirements associated with any communications functions required by this product, including e-mail, web browser, network server communications protocols, electronic forms, and so on. Define any pertinent message formatting. Identify any communication standards that will be used, such as FTP or HTTP. Specify any communication security or encryption issues, data transfer rates, and synchronization mechanisms.

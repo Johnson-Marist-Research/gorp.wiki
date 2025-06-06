@@ -32,6 +32,7 @@ The GORP agent will be able to...
 ### Sensors
 
 > What are the "sensors" or mechanisms through which the agent obtains information about what is happening?
+
 GORP will obtain information via...
 - Repeated scans of the system
 - Analysis of logs

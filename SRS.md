@@ -286,25 +286,27 @@ GORP is largely autonomous, so the user does not need to perform any actions to 
 ### 5.1 Performance Requirements
 > If there are performance requirements for the product under various circumstances, state them here and explain their rationale, to help the developers understand the intent and make suitable design choices. Specify the timing relationships for real time systems. Make such requirements as specific as possible. You may need to state performance requirements for individual functional requirements or features.
 
+GORP performs various scans on sections of the system at varying times. The exact timing will be calculated based on the risk specific sections are under, which will be pinpointed over the course of this project. If a threat is detected, GORP will stop all other operations and focus on isolating the threat. Once the admin has made a decision, normal functions will resume. These functions must be unobtrusive, otherwise GORP will unintentionally impede users from working on the device.
+
 ### 5.2 Safety Requirements
 > Specify those requirements that are concerned with possible loss, damage, or harm that could result from the use of the product. Define any safeguards or actions that must be taken, as well as actions that must be prevented. Refer to any external policies or regulations that state safety issues that affect the product’s design or use. Define any safety certifications that must be satisfied.
 
-TBD...
+GORP must be designed carefully in order to prevent damage to sensitive data. For example, it cannot block essential processes. This is part of the reason why it consults the administrator; the extra level of human oversight prevents it from accidentally altering or deleting important files. 
 
 ### 5.3 Security Requirements
 > Specify any requirements regarding security or privacy issues surrounding use of the product or protection of the data used or created by the product. Define any user identity authentication requirements. Refer to any external policies or regulations containing security issues that affect the product. Define any security or privacy certifications that must be satisfied.
 
-TBD...
+At some point in the future, we may require users to enter a password to access GORP. After all, GORP can access and alter sensitive data on the device, so it needs to be protected by certain security measures itself. However, since we are in the testing phase, we will not be implementing a password at the moment. Otherwise, GORP itself is a cybersecurity agent; as such, see *Section 4: System Features* for more information on how this product relates to device security. 
 
 ### 5.4 Software Quality Attributes
 > Specify any additional quality characteristics for the product that will be important to either the customers or the developers. Some to consider are: adaptability, availability, correctness, flexibility, interoperability, maintainability, portability, reliability, reusability, robustness, testability, and usability. Write these to be specific, quantitative, and verifiable when possible. At the least, clarify the relative preferences for various attributes, such as ease of use over ease of learning.
 
-TBD...
+At the moment, our main focus is on making GORP efficient and effective. This may lead to it being hard to understand from an outside perspective, but since this is the early stage of the project, this is acceptable. We will mainly attempt to make the product as correct, flexible, robust, reliable, reusable, and adaptable as possible.
 
 ### 5.5 Business Rules
 > List any operating principles about the product, such as which individuals or roles can perform which functions under specific circumstances. These are not functional requirements in themselves, but they may imply certain functional requirements to enforce the rules.
 
-TBD...
+GORP is largely autonomous, so the user does not need to perform any actions other than starting the program and responding to alerts.
 
 ## 6 Other Requirements
 > Define any other requirements not covered elsewhere in the SRS. This might include database requirements, internationalization requirements, legal requirements, reuse objectives for the project, and so on. Add any new sections that are pertinent to the project.

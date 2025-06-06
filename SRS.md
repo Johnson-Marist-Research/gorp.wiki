@@ -160,38 +160,131 @@ Depending on how we decide to implement alerts, GORP may be able to email the ad
 ## 4 System Features
 > This template illustrates organizing the functional requirements for the product by system features, the major services provided by the product. You may prefer to organize this section by use case, mode of operation, user class, object class, functional hierarchy, or combinations of these, whatever makes the most logical sense for your product.
 
-TBD...
-
 ### 4.1 System Feature 1
 > Don’t really say “System Feature 1.” State the feature name in just a few words.
 
-TBD...
+Scan, and potentially close, various ports.
 
 #### 4.1.1   Description and Priority
 > Provide a short description of the feature and indicate whether it is of High, Medium, or Low priority. You could also include specific priority component ratings, such as benefit, penalty, cost, and risk (each rated on a relative scale from a low of 1 to a high of 9).
 
-TBD...
+This feature will allow GORP to scan ports for unusual activity. If unusual activity, such as suspiciously increased traffic, is found, then GORP can end the task and close the port. This is high priority, as GORP must be able to detect attacks while they are in progress and shut them down.
 
 #### 4.1.2   Stimulus/Response Sequences
 > List the sequences of user actions and system responses that stimulate the behavior defined for this feature. These will correspond to the dialog elements associated with use cases.
 
-TBD...
+GORP is largely autonomous, so the user does not need to perform any actions to start this task. However, the user may receive a notification in the form of an alert or email in order to inform them that the port was closed due to suspicious activity.
 
 #### 4.1.3   Functional Requirements
 > Itemize the detailed functional requirements associated with this feature. These are the software capabilities that must be present in order for the user to carry out the services provided by the feature, or to execute the use case. Include how the product should respond to anticipated error conditions or invalid inputs. Requirements should be concise, complete, unambiguous, verifiable, and necessary. Use “TBD” as a placeholder to indicate when necessary information is not yet available.
 > Each requirement should be uniquely identified with a sequence number or a meaningful tag of some kind.
 
-TBD...
+- If a port is detected to have an unusually large amount of traffic, locate the process ID of the process occurring on the port (*findstr :<PORT_NUMBER>*)
+- End the process (*taskkill /PID /F*)
+- Create a firewall to block access to the port (Ex: *netsh advfirewall firewall add rule name="Allow Inbound 80" dir=in action=allow protocol=TCP localport=80*)
 
-### 4.2 System Feature 2 (and so on)
+### 4.2 System Feature 2
 
-TBD...
+Check ARP table for odd entries
+
+#### 4.2.1   Description and Priority
+
+This feature will allow GORP to read through entries in the ARP table. If there are odd entries, such as multiple IP addresses mapped to a single MAC address, GORP will block the offending addresses. This will be one of the main features, so it is relatively high priority.
+
+#### 4.2.2   Stimulus/Response Sequences
+
+GORP is largely autonomous, so the user does not need to perform any actions to start this task. However, the administrator will receive a notification when addresses are blocked, and will be given the option to unblock them or permanently ban them.
+
+#### 4.2.3   Functional Requirements
+
+- Use *arp -a* to pull up the ARP table
+- Run through each entry in the table and keep track of how many IP addresses are mapped to individual MAC addresses
+- If more than one IP address is mapped to a single MAC address, make a list of all the associated IP addresses
+- Use a firewall to block the IP addresses in the list and notify the administrator of the unusual activity
+- If the admin approves the addresses, unblock them. Otherwise, use *arp -d* to delete each IP address that the admin indicates must be removed (the admin has the option to select individual IP addresses or all of the addresses in the list)
+
+### 4.3 System Feature 3
+
+Monitor for unusual traffic
+
+#### 4.3.1   Description and Priority
+
+This action is related to the scanning ports feature. GORP will keep track of the average amount of traffic traveling through ports. If a port experiences a drastic spike in traffic, GORP will take note and perform any necessary actions. 
+
+#### 4.3.2   Stimulus/Response Sequences
+
+GORP is largely autonomous, so the user does not need to perform any actions to start this task. If the port must be blocked, GORP will proceed to the "block port" feature, which will send the administrator a notification.
+
+#### 4.3.3   Functional Requirements
+
+- Use *netstat -an* to display all active ports and connections
+- Check the amount of traffic going through each port and compare it to a pre-stored average
+- If the amount of traffic going through the ports is higher than a certain amount above average (maybe 50% above average), block the port and notify the admin
+
+### 4.4 System Feature 4
+
+Check permissions of files and notify the user if a file has an unusual or altered permission
+
+#### 4.4.1   Description and Priority
+
+GORP will occasionally scan through a group of files and check their permissions. If a file's permission has been alters, such as from "read" to "execute", GORP will notify the administrator and double-check that the change is intended. If it is not, the admin has the option to either change the permission back, or delete the file. This will be one of the main features, so it is relatively high priority.
+
+#### 4.4.2   Stimulus/Response Sequences
+
+GORP is largely autonomous, so the user does not need to perform any actions to start this task. If altered file permissions are detected, GORP will double-check with the administrator that the file changes are intended.
+
+#### 4.4.3   Functional Requirements
+
+- Make of list of the files we want to scan
+- Use *icacls* to check the permissions of the files
+- If the permissions of a specific file have changed since the last time the agent scanned, add the file name to a list
+- At the end of the scan, send the list to the admin to see if the changes are intended
+- If they are, remove the file from the list. If they are not, give the admin the opportunity to change the permission (*icacls "path_to_file" /grant "user_or_group:(permissions)"*) or delete the file (*del "path/to/file"*)
+- Once the list is empty, save a list of the scanned files and their permissions to be referred back to the next time the agent performs a scan
+
+### 4.5 System Feature 5
+
+Check for gaps in its own logs
+
+#### 4.5.1   Description and Priority
+
+GORP will occasionally scan through its own logs from when it was last started. If it detects gaps in these logs, it will notify the administrator that there is a potential problem. This will be one of the main features, so it is relatively high priority.
+
+#### 4.5.2   Stimulus/Response Sequences
+
+GORP is largely autonomous, so the user does not need to perform any actions to start this task. As with previous features, it will simply notify the administrator that something is wrong.
+
+#### 4.5.3   Functional Requirements
+
+- This will be more within the agent itself and not within the overall device
+- The agent will log when it turns on and when it turns off.
+- To check its logs, it will run through the logs since it was last turned on.
+- When specific log reports are started, it will check to see if expected follow-up logs are present.
+- If they are not, they will report to the admin.
+
+### 4.6 System Feature 6
+
+Enter a "safe mode" where it parrots website names back to the user to determine if the DNS address was correctly translated
+
+#### 4.6.1   Description and Priority
+
+When this mode is enabled, GORP will be able to detect and intercept DNS requests. It will check the returned website against what the expected website is, then ask the user if they want to go to the returned website. This will be one of the main features, so it is relatively high priority.
+
+#### 4.6.2   Stimulus/Response Sequences
+
+GORP is largely autonomous, so the user does not need to perform any actions to start this task. This feature activates whenever GORP detects a DNS request. The user will have the option to review the website name and try again if the name is incorrect. 
+
+#### 4.6.3   Functional Requirements
+
+- When the device sends a DNS request, the agent will intercept it on the way back.
+- It will check the received address against *nslookup* to see if the received address is the same as the expected address
+- If not, the DNS request will be sent again
+- If it is the same, the agent will parrot the website name it received from the DNS request
+- If the website is correct, the user can indicate as such and proceed. If not, the user has the option to re-send the DNS request, or exit.
 
 ## 5 Other Nonfunctional Requirements
 ### 5.1 Performance Requirements
 > If there are performance requirements for the product under various circumstances, state them here and explain their rationale, to help the developers understand the intent and make suitable design choices. Specify the timing relationships for real time systems. Make such requirements as specific as possible. You may need to state performance requirements for individual functional requirements or features.
-
-TBD...
 
 ### 5.2 Safety Requirements
 > Specify those requirements that are concerned with possible loss, damage, or harm that could result from the use of the product. Define any safeguards or actions that must be taken, as well as actions that must be prevented. Refer to any external policies or regulations that state safety issues that affect the product’s design or use. Define any safety certifications that must be satisfied.

@@ -10,7 +10,9 @@ Goal-Oriented Action Planning (GOAP) is a technique utilized in game programming
 
 ### Goals
 
-> What are the "goals" for the GORP agent?
+> What are the "goals" for the GORP agent? In this section, first identify the high-level goal(s) for the agent before breaking this down into smaller sub-goals that focus on one desired outcome at a time. Ideally, each sub-goal maps to some statement about the world.
+> For example, imagine a video game in which we are using GOAP to implement the behavior of an NPC creature. The overarching goal for that creature might be to "stay alive", but we can break this down into a set of sub-goals like "satisfy hunger" and "satisfy thirst", which further map to properties of the world state such as `hungry = false` and `thirsty = false`.
+> In the context of our cybersecurity agent, we the goal of "protecting a system from cyber-threats" must be broken down into sub-goals, one of which might be "block unused ports", which might map to a world state property like `unused_open_port_count = 0`. (Note that exactly how we will do this is left to the design phase and the SDD.)
 
 The goal of GORP is to...
 - Successfully protect a device from cybersecurity threats
@@ -19,7 +21,8 @@ The goal of GORP is to...
 
 ### Actions
 
-> What are the "actions" for the GORP agent?
+> What are the "actions" for the GORP agent? Similar to the goals above, we first identify high-level actions that the agent might perform, but we must then break these down into a least three elements - preconditions, postconditions, and the mechanism/subsystem used to carry out the action. The preconditions are the prerequisite world state that must be present in order for the agent to perform the action; the postconditions represent the resulting world state that we expect to exist after the agent performs the action.
+> For example, if a high-level action is "block port number 5000", then the preconditions might include `agent.has_firewall_permission = true`, the postconditions might include `port50.is_open = false`, and the mechanism/subsystem would include be the specific sequence of Windows/Linux/MacOS shell commands needed to add a firewall rule blocking traffic on the desired port.
 
 The GORP agent will be able to...
 - Scan, and potentially close, various ports
@@ -32,6 +35,7 @@ The GORP agent will be able to...
 ### Sensors
 
 > What are the "sensors" or mechanisms through which the agent obtains information about what is happening?
+> For example, if the agent needs to know whether a given port is open or closed, what command(s) can provide that information? The agent would then need to run those commands periodically to update its knowledge of the world so that it "knows" the current state of a port. Ultimately, we will also have to decide how to represent information obtained from these "sensor" commands as structured data of the world state.
 
 GORP will obtain information via...
 - Repeated scans of the system
@@ -42,6 +46,7 @@ GORP will obtain information via...
 ### Subsystems
 
 > What are the "subsystems" or mechanisms through which the agent can effect changes on the system?
+> For example, as suggested above, actions involving closing or opening a port may require specific shell commands to be executed (dependent on the host system). A subsystem would be a software component or object that can carry out specific functions by executing the necessary shell commands.
 
 Note: The following commands are for Windows, and are tentative solutions. Mainly focus on the steps that must be taken to perform an action.
 - Scan, and potentially close, various ports

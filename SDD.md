@@ -50,25 +50,25 @@ The GORP agent will be able to...
 
 > Provide an overview of this document and its organization.
 
-TBD...
+This document is split into eight sections; Introduction, System Overview, System Architecture, Data Design, Component Design, Human Interface Design, Requirements Matrix, and Appendices. The Introduction and System Overview act as a launching point into the more complex aspects of GORP, which will be covered in the following three sections. Since GORP is not very focused on human interaction, the human interface design and requirements matrix sections will most likely be fairly short. The system architecture, data design, and component design will include in-depth discussions of how GORP functions, and will include additional resources such as graphs and diagrams.
 
 ### 1.4 Reference Material
 
 > Optional. List any documents, if any, which were used as sources of information for the test plan. 
 
-TBD...
+There are currently no documents being utilized as reference material.
 
 ### 1.5 Definitions and Acronyms
 
 > Optional. Provide definitions of all terms, acronyms, and abbreviations that might exist to properly interpret the SDD.
 
-TBD...
+- Goal-Oriented Action Programming (GOAP): An algorithm often employed in video game programming that features a pre-set list of actions, but the order in which the actions are performed is determined by a planner algorithm. Employed to encourage emergent behavior in a program.
 
 ## 2 System Overview
 
 > Give a general description of the functionality, context and design of your project. Provide any background information if necessary. 
 
-TBD...
+Goal-Oriented Response Planning (GORP) v.0.1 is a program based on Goal-Oriented Action Planning (GOAP) utilized when programming non-player characters in video games. GORP will employ GOAP strategies in order to execute dynamic plans when defending a device from cyber attacks. Numerous cyber defense programs run sequentially through a list of actions that they then perform to minimize a threat. GOAP features a set of pre-defined actions, but the sequence of actions is not predetermined and is instead determined by a planner algorithm. As such, this encourages emergent behavior, as the program executes a sequence of actions that the developer did not directly program. This will allow GORP to create and undertake a variety of plans and actions in order to dynamically respond to a variety of threats.
 
 ## 3 System Architecture
 

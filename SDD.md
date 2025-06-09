@@ -23,13 +23,28 @@ Date:
 
 > Identify the purpose of this SDD and its intended audience. 
 
-TBD...
+The purpose of this Software Design Document is to outline the functions of the Goal-Oriented Response Planning (GORP) program and detail how it will accomplish its various tasks. It will hopefully provide a clearer view of how GORP functions are modeled, therefore providing developers with a better understanding on how to program GORP. As such, this document is mainly intended for developers and any individual who wishes to understand the exact mechanisms in GORP.
 
 ### 1.2 Scope
 
 > Provide a description and scope of the software and explain the goals, objectives and benefits of your project.
 
-TBD...
+Goal-Oriented Response Planning (GORP) is intended to act as an agent to protect against cyber threats. It utilizes Goal-Oriented Action Planning (GOAP), an algorithm often employed when programming non-player characters in video games, in order to create a variety of plans that can change depending on the requirements of the system. GOAP features a pre-set list of actions, but the order in which the actions are performed is determined by a planner algorithm. As such, this allows the program to display emergent behavior; for example, if a specific threat makes itself known, the program will prioritize the threat over, say, scanning files. The goal of this project is to adapt GORP into a cybersecurity setting in order to create an effective defense against cyber criminals, one which is constantly changing and thus hard for said criminals to predict. This should lead to a decreased likelihood that cyber criminals will be able to steal sensitive data from the targeted system.
+
+The goal of GORP is to...
+
+- Successfully protect a device from cybersecurity threats
+- Inform users when a threat is present
+- Perform defensive cybersecurity actions to mitigate the risk of a cyber attack on the device
+
+The GORP agent will be able to...
+
+- Scan, and potentially close, various ports
+- Check ARP table for odd entries
+- Monitor for unusual traffic
+- Check permissions of files and notify the user if a file has an unusual or altered permission
+- Check for gaps in its own logs
+- Enter a "safe mode" where it parrots website names back to the user to determine if the DNS address was correctly translated
 
 ### 1.3 Overview
 

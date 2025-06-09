@@ -41,7 +41,7 @@ GORP will obtain information via...
 - Repeated scans of the system
 - Analysis of logs
   - Will look for gaps or an unusual amount of activity
-- Pings from other parts of the system to indicate when certain actions are being performed, such as DNS
+- Actions from other parts of the system to indicate when certain actions are being performed, such as DNS
 
 ### Subsystems
 

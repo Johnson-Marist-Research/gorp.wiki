@@ -7,7 +7,7 @@ There are numerous threats that endanger the security of computer systems. Vario
 
 ## 2 Impact
 
-Cyber attacks have continued to change and evolve as technology has improved. For every improvement in cybersecurity technologies, cybercriminals have found new ways to counteract the progress in security. Therefore, it is up to the developers of cybersecurity programs to continue to build on existing software. Upgraded security leads to a decreased risk of users' personal information being stolen. If developers can create a program that is unpredictable and able to adapt to address multiple problems at once, cybercriminals may have a harder time stealing valuable data.
+Cyber attacks have continued to change and evolve as technology has improved. For every improvement in cybersecurity technologies, cybercriminals have found new ways to counteract the progress in security. Therefore, it is up to the developers of cybersecurity programs to continue to build on existing software. Upgraded security leads to a decreased risk of users' personal information being stolen. If developers can create a program that is unpredictable and able to adapt to address multiple problems at once, cybercriminals may have a harder time executing attacks.
 
 ## 3 Objectives
 

@@ -109,6 +109,7 @@ Host System Interaction with GORP
 - [DNS Requests](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20DNS%20Request%20Diagram.png)
 
 Possible GORP Alert System
+- [Email and Text Diagrams](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Alert%20Diagrams.png)
 
 ### 3.3 Design Rationale
 

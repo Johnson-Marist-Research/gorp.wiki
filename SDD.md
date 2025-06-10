@@ -2,9 +2,9 @@
 # Goal-Oriented Response Planning
 ## Software Design Document
 
-Name:
+Name: Cayleigh Goberman
 
-Date:
+Date: 6/9/25
 
 ## Summary
 
@@ -99,8 +99,8 @@ Subsystems (GOAP):
 > Provide a decomposition of the subsystems in the architectural design. Supplement with text as needed. You may choose to give a functional description or an object-oriented description. For a functional description, put top-level data flow diagram (DFD) and structural decomposition diagrams. For an OO description, put subsystem model, object diagrams, generalization hierarchy diagram(s) (if any), aggregation hierarchy diagram(s) (if any), interface specifications, and sequence diagrams here. 
 
 GORP 
-- Component Diagram: 
-- Sequence Diagram:
+- [Component Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Diagram.pdf)
+- Sequence Diagram: 
 
 Host System Interaction with GORP
 

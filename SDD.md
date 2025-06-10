@@ -100,7 +100,7 @@ Subsystems (GOAP):
 
 GORP 
 - [Component Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Diagram.pdf)
-- Sequence Diagram: 
+- [Sequence Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Sequence%20Diagram.png)
 
 Host System Interaction with GORP
 

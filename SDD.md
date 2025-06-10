@@ -115,7 +115,7 @@ Possible GORP Alert System
 
 > Discuss the rationale for selecting the architecture described in 3.1 including critical issues and trade/offs that were considered. You may discuss other architectures that were considered, provided that you explain why you didn't choose them. 
 
-TBD...
+As mentioned previously, GORP is designed around Goal-Oriented Action Planning (GOAP), an algorithm often employed to promote dynamic behavior in video game non-player characters. We specifically selected this architecture in order to promote emergent behavior in our cybersecurity agent. While GOAP and GORP have a set of pre-defined actions, the exact sequence of actions is not predetermined and is instead determined by the planner algorithm. As such, GORP will be able to dynamically respond to a variety of situations instead of simply sequentially running through a list of predetermined actions. We intend to deduce whether this emergent behavior can result in an efficient cybersecurity agent; as such, the GOAP architecture was one of our first, and really only, choices. After selecting GOAP, we simply needed to deduce how GORP will interact with the host system and other outside systems, which led to the diagrams that can be viewed in Section 3.2.
 
 ## 4 Data Design
 

@@ -74,17 +74,37 @@ Goal-Oriented Response Planning (GORP) v.0.1 is a program based on Goal-Oriented
 
 ### 3.1 Architectural Design
 
-TBD...
-
 > Develop a modular program structure and explain the relationships between the modules to achieve the complete functionality of the system. This is a high level overview of how responsibilities of the system were partitioned and then assigned to subsystems. Identify each high level subsystem and the roles or responsibilities assigned to it. Describe how these subsystems collaborate with each other in order to achieve the desired functionality. Don't go into too much detail about the individual subsystems. The main purpose is to gain a general understanding of how and why the system was decomposed, and how the individual parts work together. Provide a diagram showing the major subsystems and data repositories and their interconnections. Describe the diagram if required. 
 
-TBD...
+Systems:
+- Host computer
+  - GORP will have to interact with the host computer. As such, it must be aware of specific functions in the host computer's systems, such as traffic flow, port numbers, ARP table entries, and active DNS requests. 
+- GORP
+  - GORP is based on Goal-Oriented Action Planning (GOAP), which itself is comprised of several different components (see below). These subcomponents must be able to seamlessly interact with each other in order to effectively respond to various different scenarios.
+- Possible outreach system in the form of email or text
+  - If we decide to implement an alert system, GORP must be able to contact the administrator. As such, it must be able to either utilize SMTP to send an email, or access a wireless network to send a text. 
+
+Subsystems (GOAP):
+- Sensors
+- Working Memory
+- Planner
+- Goal
+- Action Set
+- Blackboard
+- Misc.Subsystems
+- A filter to feed hypothetical situations from Sensors and into the Misc. Subsystems
 
 ### 3.2 Decomposition Description
 
-> Provide a decomposition of the subsystems in the architectural design. Supplement with text as needed. You may choose to give a functional description or an objectoriented description. For a functional description, put toplevel data flow diagram (DFD) and structural decomposition diagrams. For an OO description, put subsystem model, object diagrams, generalization hierarchy diagram(s) (if any), aggregation hierarchy diagram(s) (if any), interface specifications, and sequence diagrams here. 
+> Provide a decomposition of the subsystems in the architectural design. Supplement with text as needed. You may choose to give a functional description or an object-oriented description. For a functional description, put top-level data flow diagram (DFD) and structural decomposition diagrams. For an OO description, put subsystem model, object diagrams, generalization hierarchy diagram(s) (if any), aggregation hierarchy diagram(s) (if any), interface specifications, and sequence diagrams here. 
 
-TBD...
+GORP 
+- Component Diagram: 
+- Sequence Diagram:
+
+Host System Interaction with GORP
+
+Possible GORP Alert System
 
 ### 3.3 Design Rationale
 

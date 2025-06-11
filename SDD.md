@@ -130,6 +130,7 @@ GORP organizes its data into various world states. These states indicate how the
 The world states assist in GORP deciding its next actions. Sensors send data to the working memory, which takes note of the information and current world state. It then forwards the information to the planner. The planner will inspect the world state, deduce whether a goal is present, and consult the list of possible responses to find an appropriate action. Once a response has been selected, the world state may change. The planner sends this altered state to the blackboard, which in turn informs the subsystems that the world state has changed. This allows the subsystems to react accordingly to the altered state of the program. 
 
 Data and Security
+
 GORP is concerned with keeping data safe and secure. As such, while it may not permanently store most of this data, it is responsible for sifting through it for malicious activity. As such, the processing of this data must be efficient and thorough. Otherwise, if too much time is spent analyzing a section of data, threats could find a different way to access the device or the device could slow down.
 
 ### 4.2 Data Dictionary

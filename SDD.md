@@ -88,7 +88,7 @@ Subsystems (GOAP):
 - Sensors
 - Working Memory
 - Planner
-- Goal
+- Goals
 - Response Set
 - Blackboard
 - Misc.Subsystems
@@ -139,7 +139,7 @@ GORP is concerned with keeping data safe and secure. As such, while it may not p
 
 - Blackboard
   - The *blackboard* stores information from planner in order to inform the subsystems of changes in world states. It acts as a "message board" to announce any actions the planner may have decided to implement. 
-- Goal
+- Goals
   - The *goal* is the world state that the program wants to achieve.
 - Host System
   - The *host system* is not part of the GORP architecture. Instead, it is the system that GORP must interact with. It contains and transfers the data that GORP is tasked with protecting.

@@ -89,7 +89,7 @@ Subsystems (GOAP):
 - Working Memory
 - Planner
 - Goal
-- Action Set
+- Response Set
 - Blackboard
 - Misc.Subsystems
 - A filter to feed hypothetical situations from Sensors and into the Misc. Subsystems
@@ -123,13 +123,26 @@ As mentioned previously, GORP is designed around Goal-Oriented Action Planning (
 
 > Explain how the information domain of your system is transformed into data structures. Describe how the major data or system entities are stored, processed and organized. List any databases or data storage items. 
 
-TBD...
+World States
+
+GORP organizes its data into various world states. These states indicate how the program is currently configured. For example, a world state may indicate that there are *no_ARP_anomalies* present in the ARP table. If a threat is detected and then quarantined, the world state might change to *ARP_anomaly_quarantined*. When the anomaly has been dealt with, either by blocking the associated IP addresses or un-quarantining them, the world state can revert to *no_ARP_anomalies*.
+
+The world states assist in GORP deciding its next actions. Sensors send data to the working memory, which takes note of the information and current world state. It then forwards the information to the planner. The planner will inspect the world state, deduce whether a goal is present, and consult the list of possible responses to find an appropriate action. Once a response has been selected, the world state may change. The planner sends this altered state to the blackboard, which in turn informs the subsystems that the world state has changed. This allows the subsystems to react accordingly to the altered state of the program. 
+
+Data and Security
+GORP is concerned with keeping data safe and secure. As such, while it may not permanently store most of this data, it is responsible for sifting through it for malicious activity. As such, the processing of this data must be efficient and thorough. Otherwise, if too much time is spent analyzing a section of data, threats could find a different way to access the device or the device could slow down.
 
 ### 4.2 Data Dictionary
 
 > Alphabetically list the system entities or major data along with their types and descriptions. If you provided a functional description in Section 3.2, list all the functions and function parameters. If you provided an OO description, list the objects and its attributes, methods and method parameters. 
 
-TBD...
+- Blackboard
+- Goal
+- Planner
+- Response Set
+- Sensors
+- Subsystems
+- Working Memory
 
 ## 5 Component Design
 

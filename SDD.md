@@ -138,12 +138,22 @@ GORP is concerned with keeping data safe and secure. As such, while it may not p
 > Alphabetically list the system entities or major data along with their types and descriptions. If you provided a functional description in Section 3.2, list all the functions and function parameters. If you provided an OO description, list the objects and its attributes, methods and method parameters. 
 
 - Blackboard
+  - The *blackboard* stores information from planner in order to inform the subsystems of changes in world states. It acts as a "message board" to announce any actions the planner may have decided to implement. 
 - Goal
+  - The *goal* is the world state that the program wants to achieve.
+- Host System
+  - The *host system* is not part of the GORP architecture. Instead, it is the system that GORP must interact with. It contains and transfers the data that GORP is tasked with protecting.
 - Planner
+  - The *planner* is the algorithm that notes the current world state, acknowledges the goal, and decides on the best course of actions to reach said goal through utilizing the available actions in the response set. The planner functions similarly to a search algorithm such as A*; it locates the best *path* of actions to reach the desired world state. 
+  - In other words, actions act as the *edges* in a graph that take the program from one world state, or *vertex*, to another.
 - Response Set
+  - The *response set* is the list of available actions that can be taken to achieve the goal. It is based off the action set in Goal-Oriented Action Planning (GOAP).
 - Sensors
+  - *Sensors* are the pieces of program that notify the working memory of changes in the system. In this case, they are normally implemented using an observer pattern or signals.
 - Subsystems
+  - The systems being affected by the GORP algorithm
 - Working Memory
+  - *Working memory* is the component of GORP that takes note of notifications from sensors and holds on to the information until the planner is ready to receive it. 
 
 ## 5 Component Design
 

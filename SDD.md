@@ -100,11 +100,11 @@ Subsystems (GOAP):
 
 GORP 
 - [Component Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Diagram.png)
-- [Top-Level Architecture Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Top-Level%20Architecture%20Diagram.png)
 - [Sequence Diagram 1 (Sensor, Working Memory, Planner, Blackboard, and Subsystems)](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Sequence%20Diagram%201.png)
 - [Sequence Diagram 2 (Planner, Goals, and Response Set)](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Sequence%20Diagram%202.png)
 
 Host System Interaction with GORP
+- [Top-Level Architecture Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Top-Level%20Architecture%20Diagram.png)
 - [Monitoring Ports, Monitoring ARP Table, and Checking File Permissions](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP-to-Host%20Action%20Diagram.png)
 - [DNS Requests](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20DNS%20Request%20Diagram.png)
 

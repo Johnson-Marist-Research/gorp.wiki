@@ -100,6 +100,7 @@ Subsystems (GOAP):
 
 GORP 
 - [Component Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Diagram.png)
+- [Top-Level Architecture Diagram](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Top-Level%20Architecture%20Diagram.png)
 - [Sequence Diagram 1 (Sensor, Working Memory, Planner, Blackboard, and Subsystems)](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Sequence%20Diagram%201.png)
 - [Sequence Diagram 2 (Planner, Goals, and Response Set)](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Sequence%20Diagram%202.png)
 

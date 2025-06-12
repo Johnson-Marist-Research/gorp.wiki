@@ -192,6 +192,8 @@ In the case of A*, the algorithm is guaranteed to get close to the optimal solut
 
 Goals
 
+Goal selection in GORP is generally decided by which threats are the most urgent. For example, if unusual traffic is detected from a particular port, GORP will prioritize addressing that issue over, say, scanning file to check for changed permissions.
+
 GORP's overall goal is to protect the device from cyber threats. However, due to the fact that this is a very broad idea, it can be broken down into several smaller goals:
 - Perform defensive cybersecurity actions to mitigate the risk of a cyber attack on the device
 - Monitor ports for suspicious increases in traffic

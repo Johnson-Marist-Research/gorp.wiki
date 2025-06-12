@@ -159,7 +159,52 @@ GORP is concerned with keeping data safe and secure. As such, while it may not p
 
 > In this section, we take a closer look at what each component does in a more systematic way. If you gave a functional description in section 3.2, provide a summary of your algorithm for each function listed in 3.2 in procedural description language (PDL) or pseudocode. If you gave an OO description, summarize each object member function for all the objects listed in 3.2 in PDL or pseudocode. Describe any local data when necessary. 
 
-TBD...
+Preconditions and Postconditions
+
+Each component of the GORP system must function efficiently in a specific manner. In most cases, this involves being activated by certain *preconditions*, or specific world states and actions. Following the activation of the component, it will produce a specific *postcondition*, which is a world state that differs from the original precondition(s).
+- Overall GORP Architecture
+  - In order to solicit a response from the GORP algorithm, a sensor must detect a notable change in the host system. This precondition is then shared with the working memory, which stores the information until the planner can retrieve it. GORP then decides on the appropriate response to the precondition, which takes the form of the postcondition. This postcondition is then shared with the blackboard, which in turn sends it to the subsystems to be executed.
+- Scan, and potentially close, various ports
+  - Preconditions: *normal_traffic*, *port_open*
+  - Postconditions: *excess_traffic_detected*, *port_blocked*
+- Check ARP table for odd entries
+  - Precondition: *no_ARP_anomalies*
+  - Postcondition: ARP_anomaly_quarantined
+- Check permissions of files and notify the user if a file has an unusual or altered permission
+  - Precondition: files_unchanged
+  - Postcondition: change_detected
+- Check for gaps in its own logs
+  - Precondition: no_gaps
+  - Postcondition: gap_detected
+- Enter a "safe mode" where it parrots website names back to the user to determine if the DNS address was correctly translated
+  - Precondition: general_mode
+  - Postcondition: safe_mode
+  - Precondition: dns_match
+  - Postcondition: dns_mismatch
+
+A* Search
+
+GORP's planner component utilizes a search algorithm similar to A* search in order to select the best response to a specific condition. A* search is an algorithm that strives to find the shortest/lowest cost path between two points on a map/graph. It works backwards from the goal by comparing various different paths and discarding those that are less efficient. In GORP, a *path* is the series of actions required to reach a goal. The actions are the edges in this graph, and world states are the vertices. 
+
+A* tends to be more efficient than other search algorithms due to the fact that it is heuristic, or able to speed up the process of path selection due to the fact that it can "guess" the correct path. It does this by taking the known cost, or *g-cost*, and making the search more efficient by guessing what the remaining costs will be. This "remaining cost" is known as the heuristic cost, or *h-cost*.
+
+In the case of A*, the algorithm is guaranteed to get close to the optimal solution as long as the heuristic is *admissible*. In other words, as long as A* does not *overestimate* the remaining distance, it will find an option that is, at the very least, extremely close to the optimal path.
+
+Goals
+
+GORP's overall goal is to protect the device from cyber threats. However, due to the fact that this is a very broad idea, it can be broken down into several smaller goals:
+- Perform defensive cybersecurity actions to mitigate the risk of a cyber attack on the device
+- Monitor ports for suspicious increases in traffic
+  - If a suspicious increase in traffic is detected, isolate the affected port.
+- Ensure that the ARP table does not contain multiple IP addresses mapped to the same MAC address
+- Check for unusual alterations in file permissions.
+  - If an unusual alteration is detected, either revert the file to its previous permissions or delete the affected file.
+- Ensure that DNS requests return the correct website
+- Inform users when a threat is present
+
+Additional Notes
+
+At the moment, the main focus of GORP is to respond to a variety of scenarios by dynamically selecting from a set of actions. However, the current design still only allows for a single action at a time. In the future, we may want to look into actions that can affect multiple sections of the system at the time; for example, if multiple cyber threats are detected, GORP may be able to lock down the entire system while it deals with each individual threat. However, such far-reaching responses are outside the current scope of the project, and if pursued in the future, must be done so in a different stage.
 
 ## 6 Human Interface Design
 

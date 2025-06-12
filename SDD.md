@@ -104,7 +104,7 @@ GORP
 - [Sequence Diagram 2 (Planner, Goals, and Response Set)](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Sequence%20Diagram%202.png)
 
 Host System Interaction with GORP
-- [Monitoring Ports, Monitoring ARP Table, and Checking File Permissions](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20Monitoring%20Ports%20Diagram.png)
+- [Monitoring Ports, Monitoring ARP Table, and Checking File Permissions](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP-to-Host%20Action%20Diagram.png)
 - [DNS Requests](https://github.com/Johnson-Marist-Research/gorp/blob/main/Diagrams/GORP%20DNS%20Request%20Diagram.png)
 
 Possible GORP Alert System

@@ -158,6 +158,11 @@ GORP Components
 
 Non-GORP Components and Entities
 - ARP Table
+  - The ARP table allows GORP to view which devices are connected to the host network. GORP will be able to scan the ARP table in order to locate abnormalities indicative of potential threats, such as multiple IP addresses being mapped to a single MAC address.
+  - Data Type: string (IP and MAC addresses)
+  - Possible Commands:
+    - *arp -a*: Shows current entries in the ARP table
+    - *arp -d <IP_address>*: Removes an IP address from the ARP table
 - DNS Request
   - GORP will intercept DNS requests to check that the request has returned the expected website. It will not alter the request, but it will block it and tell the device to send another if the website is mismatched.
     - Data Type: Boolean (Yes for match, no for mismatch)
@@ -182,16 +187,21 @@ Non-GORP Components and Entities
   - Port Number: In order to open and close ports, GORP will need to know their individual port numbers. Otherwise, an unrelated port might be closed while the port under attack will continue to operate as normal. 
     - Data Type: integer
     - Possible Commands:
-      - 
+      - *netstat -ntu*: Lists all ports on the system
+      - *netstat -lntu*: Lists all *open* ports on the system
   - Traffic: GORP will monitor the amount of traffic passing in and out of ports. It will store the average traffic for a port. If the amount of traffic traveling through a specific port rises by a concerning amount (say, 50% above average), GORP will take actions to close the port and deduce whether a threat is present.
     - Data Type: integer
     - Possible Commands:
-      - 
+      - *netstat*: General command that checks how the device is connecting to the internet. Communicates a wide variety of information, such as connections the device is making, the paths it uses to send information, and how many packets of data are being sent or received
+      - *netstat -nltp*: Lists the processes using a specific port
+      - *-k*: Kills a task running on a specific port
 - Processes
   - The host system's processes are the requests, responses, and general actions that programs within the system are performing. Certain processes can pass in and out of ports in order to share and receive information from other devices. Malicious actors can potentially highjack these programs for their own nefarious purposes; as such, GORP needs to be able to end processes if they exhibit concerning behavior. 
-  - Data Type: integer (how much data is being passed around)
+  - Data Type: Boolean (process status, or if a process is running or not)
   - Possible Commands:
-      - 
+      - *netstat*: See above
+      - *top*: Shows running processes and their resource usage
+      - *du*: Estimates file space usage
 
 ## 5 Component Design
 
@@ -252,19 +262,15 @@ At the moment, the main focus of GORP is to respond to a variety of scenarios by
 
 > Describe the functionality of the system from the user's perspective. Explain how the user will be able to use your system to complete all the expected features and the feedback information that will be displayed for the user. 
 
-TBD...
+As of this stage of the project, GORP will not be interacting with the user. It will gather data, assess threats, and generally act autonomously. 
 
 ### 6.2 Screen Images
 
 > Display screenshots showing the interface from the user's perspective. These can be hand drawn or you can use an automated drawing tool. Just make them as accurate as possible. (Graph paper works well.) 
 
-TBD...
-
 ### 6.3 Screen Objects and Actions
 
 > A discussion of screen objects and actions associated with those objects. 
-
-TBD...
 
 ## 7 Requirements Matrix
 

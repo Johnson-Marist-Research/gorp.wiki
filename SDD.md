@@ -138,12 +138,12 @@ GORP is concerned with keeping data safe and secure. As such, while it may not p
 
 > Alphabetically list the system entities or major data along with their types and descriptions. If you provided a functional description in Section 3.2, list all the functions and function parameters. If you provided an OO description, list the objects and its attributes, methods and method parameters. 
 
+GORP Components
+
 - Blackboard
   - The *blackboard* stores information from planner in order to inform the subsystems of changes in world states. It acts as a "message board" to announce any actions the planner may have decided to implement. 
 - Goals
   - The *goal* is the world state that the program wants to achieve.
-- Host System
-  - The *host system* is not part of the GORP architecture. Instead, it is the system that GORP must interact with. It contains and transfers the data that GORP is tasked with protecting.
 - Planner
   - The *planner* is the algorithm that notes the current world state, acknowledges the goal, and decides on the best course of actions to reach said goal through utilizing the available actions in the response set. The planner functions similarly to a search algorithm such as A*; it locates the best *path* of actions to reach the desired world state. 
   - In other words, actions act as the *edges* in a graph that take the program from one world state, or *vertex*, to another.
@@ -155,6 +155,43 @@ GORP is concerned with keeping data safe and secure. As such, while it may not p
   - The systems being affected by the GORP algorithm
 - Working Memory
   - *Working memory* is the component of GORP that takes note of notifications from sensors and holds on to the information until the planner is ready to receive it. 
+
+Non-GORP Components and Entities
+- ARP Table
+- DNS Request
+  - GORP will intercept DNS requests to check that the request has returned the expected website. It will not alter the request, but it will block it and tell the device to send another if the website is mismatched.
+    - Data Type: Boolean (Yes for match, no for mismatch)
+    - Possible Commands:
+      - *dig*: Retrieves information about DNS name servers
+      - *nslookup*: Obtains information about the domain name or IP address mapping
+      - *host*: Locates the IP address of a particular domain name
+      - *iptables*: Allows the device to filter traffic based on destination port or domain name.
+- Files
+  - File Permissions: Linux files have three possible permission settings; read, write, and execute. GORP will be able to detect when a permission has been changed since the last time a file was scanned.
+    - Data Type: string (Could do "read", "write", "execute" or "r", "w", "e")
+    - Possible Commands: 
+      - *-l*: Command for a long listing of file properties, including the permissions of the file.
+      - *access(3)*: A library call used with C languages. Checks file permissions.
+      - *gfal_chmod*: Changes the permissions of a file.
+- Host System
+  - The *host system* is not part of the GORP architecture. Instead, it is the system that GORP must interact with. It contains and transfers the data that GORP is tasked with protecting.
+- Logs
+  - These logs are not part of the GORP algorithm itself, but will be utilized to track the various actions that GORP takes. Since this will be a log created from GORP, it will mostly be coded from the ground up and will not include any Linux commands.
+  - Data Type: string
+- Ports
+  - Port Number: In order to open and close ports, GORP will need to know their individual port numbers. Otherwise, an unrelated port might be closed while the port under attack will continue to operate as normal. 
+    - Data Type: integer
+    - Possible Commands:
+      - 
+  - Traffic: GORP will monitor the amount of traffic passing in and out of ports. It will store the average traffic for a port. If the amount of traffic traveling through a specific port rises by a concerning amount (say, 50% above average), GORP will take actions to close the port and deduce whether a threat is present.
+    - Data Type: integer
+    - Possible Commands:
+      - 
+- Processes
+  - The host system's processes are the requests, responses, and general actions that programs within the system are performing. Certain processes can pass in and out of ports in order to share and receive information from other devices. Malicious actors can potentially highjack these programs for their own nefarious purposes; as such, GORP needs to be able to end processes if they exhibit concerning behavior. 
+  - Data Type: integer (how much data is being passed around)
+  - Possible Commands:
+      - 
 
 ## 5 Component Design
 
